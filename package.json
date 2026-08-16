@@ -1,0 +1,14 @@
+{
+  "name": "cypress-first-project",
+  "version": "1.0.0",
+  "description": "My first Cypress automation project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Filip Sarmir",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.19.0"
+  }
+}
