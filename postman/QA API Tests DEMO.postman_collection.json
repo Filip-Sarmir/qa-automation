@@ -1,0 +1,67 @@
+{
+  "info": {
+    "_postman_id": "631be7a7-45cc-47fa-84df-c470c243d6d8",
+    "name": "QA API Tests DEMO",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49155918",
+    "_collection_link": "https://go.postman.co/collection/49155918-631be7a7-45cc-47fa-84df-c470c243d6d8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "https://jsonplaceholder.typicode.com/users/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\n\r\npm.test(\"User name is Leanne Graham\", function () {\r\nconst response = pm.response.json();\r\n\r\npm.expect(response.name).to.eql(\"Leanne Graham\");\r\n\r\n\r\n});\r\n\r\npm.test(\"Response contains user ID\", function () {\r\nconst response = pm.response.json();\r\n\r\npm.expect(response).to.have.property(\"id\");\r\n\r\n\r\n});\r\n\r\npm.test(\"User ID is a number\", function () {\r\nconst response = pm.response.json();\r\n\r\npm.expect(response.id).to.be.a(\"number\");\r\n\r\n\r\n});\r\n\r\npm.test(\"Username is Bret\", function () {\r\nconst response = pm.response.json();\r\n\r\npm.expect(response.username).to.eql(\"Bret\");\r\n\r\n\r\n});\r\n\r\npm.test(\"Response contains required user fields\", function () {\r\nconst response = pm.response.json();\r\n\r\npm.expect(response).to.have.property(\"id\");\r\npm.expect(response).to.have.property(\"name\");\r\npm.expect(response).to.have.property(\"username\");\r\n\r\n\r\n});"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "auth": {
+          "type": "apikey"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"User ID is 1\", function () {\r\n    pm.expect(pm.response.json().id).to.eql(1);\r\n});\r\n\r\npm.test(\"Username is Carlo\", function () {\r\n    pm.expect(pm.response.json().username).to.eql(\"Carlo\");\r\n});",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
