@@ -19,7 +19,7 @@ describe('SauceDemo Inventory', () => {
 
 
     cy.get(InventoryPage.title)
-      .should('have.text', 'THIS WILL FAIL')
+      .should('have.text', 'Products')
 
   })
 
